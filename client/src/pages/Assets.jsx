@@ -9,13 +9,21 @@ export default function Assets() {
   const [editing, setEditing] = useState(null);
   const [selected, setSelected] = useState(null);
   const [error, setError] = useState('');
+  const [categories, setCategories] = useState([]);
 
   const load = useCallback(() => {
-    api.get('/assets', { params: filters })
-      .then((r) => { setAssets(r.data); setError(''); })
-      .catch((e) => setError(errorText(e)));
-  }, [filters]);
-  useEffect(load, [load]);
+  Promise.all([api.get('/assets', { params: filters }), api.get('/assets')])
+    .then(([shown, all]) => {
+      const list = [...new Set(all.data.map((a) => a.category))].sort();
+      setCategories(list);
+      // Clear the filter if its last asset was removed or renamed
+      if (filters.category && !list.includes(filters.category))
+        setFilters((f) => ({ ...f, category: '' }));
+      setAssets(shown.data);
+      setError('');
+    })
+    .catch((e) => setError(errorText(e)));
+}, [filters]);
 
   const change = (e) => setFilters({ ...filters, [e.target.name]: e.target.value });
   const remove = async (asset) => {
@@ -31,7 +39,10 @@ export default function Assets() {
     <>
       <div className="row">
         <input name="search" placeholder="Search by name" value={filters.search} onChange={change} />
-        <input name="category" placeholder="Category (exact)" value={filters.category} onChange={change} />
+        <select name="category" value={filters.category} onChange={change}>
+          <option value="">All categories</option>
+          {categories.map((c) => <option key={c}>{c}</option>)}
+        </select>
         <select name="status" value={filters.status} onChange={change}>
           <option value="">All statuses</option>
           {STATUSES.map((s) => <option key={s}>{s}</option>)}
