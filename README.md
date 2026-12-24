@@ -7,6 +7,7 @@ An IT asset tracker that records which employee has each device, its status and 
 - Assign and return assets, with history
 - Dashboard with status and category summaries
 - Light and dark mode
+- Admin and view-only roles
 
 ## Technologies
 MongoDB, Mongoose, Express, React (Vite), Node.js, JWT, bcrypt, Axios
@@ -32,14 +33,36 @@ npm run dev
 ```
 Open http://localhost:5173
 
-## AI development experience
-Base code and the auth/UI update were generated with Claude.
+## Tests
+```
+cd server
+npm test
+```
+4 API tests cover login, the future purchase date rule, double assignment and viewer delete access. They use a separate `assetiq_test` database.
 
-Code0 tasks:
-1. Date validation: Code0 added a Mongoose validator for future purchase dates. Its error message had a prefix, which was handled in the error handler.
-2. Category dropdown: Code0 replaced the text filter. Its version had duplicate and disappearing options, fixed with Claude's help.
+## Screenshots
+| Home | Login |
+|---|---|
+| ![Home](screenshots/home.png) | ![Login](screenshots/login.png) |
+
+| Dashboard (light) | Dashboard (dark) |
+|---|---|
+| ![Light](screenshots/dashboard-light.png) | ![Dark](screenshots/dashboard-dark.png) |
+
+| Assets | Add asset |
+|---|---|
+| ![Assets](screenshots/assets.png) | ![Add](screenshots/add-asset.png) |
+
+![Asset details](screenshots/details.png)
+
+## AI development experience
+The base code, authentication, UI and API tests were generated with Claude. I used Code0 for these activities:
+
+1. **Date validation.** Code0 added a Mongoose validator that rejects future purchase dates and tested it with a temporary script. Review showed the error message would carry an extra prefix, fixed in the error handler.
+2. **Category dropdown.** Code0 replaced the text filter. Its version had duplicate and disappearing options, fixed with Claude's help by loading categories separately.
+3. **Test planning (incomplete).** Code0 explored the routes and authentication code to plan API tests with a separate database, then reached its daily model limit before writing them.
 
 ## Known limitations
 - Password reset links are printed in the server terminal, not emailed.
 - No limit on repeated login attempts.
-- View-only users may still see some controls; the server rejects changes.
+- View-only users may still see some controls, but the server rejects their changes.
