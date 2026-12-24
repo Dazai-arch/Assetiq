@@ -12,18 +12,19 @@ export default function Assets() {
   const [categories, setCategories] = useState([]);
 
   const load = useCallback(() => {
-  Promise.all([api.get('/assets', { params: filters }), api.get('/assets')])
-    .then(([shown, all]) => {
-      const list = [...new Set(all.data.map((a) => a.category))].sort();
-      setCategories(list);
-      // Clear the filter if its last asset was removed or renamed
-      if (filters.category && !list.includes(filters.category))
-        setFilters((f) => ({ ...f, category: '' }));
-      setAssets(shown.data);
-      setError('');
-    })
-    .catch((e) => setError(errorText(e)));
-}, [filters]);
+    Promise.all([api.get('/assets', { params: filters }), api.get('/assets')])
+      .then(([shown, all]) => {
+        const list = [...new Set(all.data.map((a) => a.category))].sort();
+        setCategories(list);
+        // Clear the filter if its last asset was removed or renamed
+        if (filters.category && !list.includes(filters.category))
+          setFilters((f) => ({ ...f, category: '' }));
+        setAssets(shown.data);
+        setError('');
+      })
+      .catch((e) => setError(errorText(e)));
+  }, [filters]);
+  useEffect(load, [load]);
 
   const change = (e) => setFilters({ ...filters, [e.target.name]: e.target.value });
   const remove = async (asset) => {
