@@ -16,7 +16,13 @@ export const Asset = mongoose.model('Asset', new mongoose.Schema({
   assetTag: { ...required, unique: true },
   category: required,
   serialNumber: { ...required, unique: true },
-  purchaseDate: Date,
+  purchaseDate: {
+    type: Date,
+    validate: {
+      validator: (v) => v === undefined || v <= new Date(),
+      message: 'Purchase date cannot be in the future',
+    },
+  },
   status: { type: String, enum: STATUSES, default: 'Available' },
   assignedTo: { ...text, default: '' },
   department: { ...text, default: '' },
