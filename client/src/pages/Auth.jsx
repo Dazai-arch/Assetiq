@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import api, { errorText } from '../api.js';
+import { Brand } from '../Icons.jsx';
 
 const SCREENS = {
   login: { title: 'Log in', fields: ['email', 'password'] },
@@ -12,6 +13,7 @@ const LABELS = { name: 'Name', email: 'Email', password: 'Password' };
 export default function Auth({ view, go, toggle, token, onLogin }) {
   const [message, setMessage] = useState({ text: '', ok: false });
   const [busy, setBusy] = useState(false);
+  const [show, setShow] = useState(false);
   const screen = SCREENS[view];
   const open = (next) => {
     setMessage({ text: '', ok: false });
@@ -33,7 +35,16 @@ export default function Auth({ view, go, toggle, token, onLogin }) {
 
   return (
     <div className="auth">
-      <div className="row">
+      <div className="side">
+        <Brand />
+        <div>
+          <h1>Your equipment, accounted for</h1>
+          <p>Know what you own, who has it and what needs repair.</p>
+        </div>
+        <small>Passwords are stored hashed.</small>
+      </div>
+      <div className="pane">
+      <div className="row top">
         <button className="ghost" onClick={() => open('home')}>Home</button>
         {toggle}
       </div>
@@ -41,10 +52,13 @@ export default function Auth({ view, go, toggle, token, onLogin }) {
         <h2>{screen.title}</h2>
         {screen.fields.map((f) => (
           <label key={f}>{LABELS[f]}
-            <input name={f} required type={f === 'name' ? 'text' : f}
+            <input name={f} required type={f === 'name' ? 'text' : f === 'password' && show ? 'text' : f}
               minLength={f === 'password' && view !== 'login' ? 8 : undefined} />
           </label>
         ))}
+        {screen.fields.includes('password') && (
+          <label className="check"><input type="checkbox" checked={show} onChange={() => setShow(!show)} />Show password</label>
+        )}
         {message.text && <p className={message.ok ? 'ok' : 'error'} role="status">{message.text}</p>}
         <button disabled={busy}>{screen.button || screen.title}</button>
         {view === 'login' && <>
@@ -53,6 +67,7 @@ export default function Auth({ view, go, toggle, token, onLogin }) {
         </>}
         {view !== 'login' && <button type="button" className="link" onClick={() => open('login')}>Back to log in</button>}
       </form>
+      </div>
     </div>
   );
 }

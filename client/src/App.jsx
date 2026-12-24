@@ -3,6 +3,7 @@ import Home from './pages/Home.jsx';
 import Auth from './pages/Auth.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Assets from './pages/Assets.jsx';
+import { Icon, Brand } from './Icons.jsx';
 
 const roleOf = (token) => {
   try { return JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).role; }
@@ -23,8 +24,9 @@ export default function App() {
   }, [theme]);
 
   const toggle = (
-    <button className="ghost" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
-      {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+    <button className="theme" aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+      <span key={theme}><Icon name={theme === 'dark' ? 'sun' : 'moon'} /></span>
     </button>
   );
   const logout = () => { localStorage.removeItem('token'); setToken(null); setView('home'); };
@@ -38,16 +40,16 @@ export default function App() {
   return (
     <div className={`shell ${roleOf(token)}`}>
       <aside>
-        <strong className="brand">AssetIQ</strong>
+        <Brand />
         {['Dashboard', 'Assets'].map((p) => (
-          <button key={p} className={page === p ? 'nav active' : 'nav'} onClick={() => setPage(p)}>{p}</button>
+          <button key={p} className={page === p ? 'nav active' : 'nav'} onClick={() => setPage(p)}><Icon name={p === 'Dashboard' ? 'grid' : 'box'} />{p}</button>
         ))}
         <span className="spacer" />
         {roleOf(token) !== 'admin' && <small>View-only account</small>}
         {toggle}
-        <button className="ghost" onClick={logout}>Log out</button>
+        <button className="ghost" onClick={logout}><Icon name="out" /> Log out</button>
       </aside>
-      <main>
+      <main key={page}>
         <h1>{page}</h1>
         {page === 'Dashboard' ? <Dashboard /> : <Assets />}
       </main>
