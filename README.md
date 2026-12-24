@@ -59,7 +59,11 @@ npm test
 The base code, authentication, UI and API tests were generated with Claude. I used Code0 for these activities:
 
 1. **Date validation.** Code0 added a Mongoose validator that rejects future purchase dates and tested it with a temporary script. Review showed the error message would carry an extra prefix, fixed in the error handler.
+   - Verified: ran `npm test`, where future dates are rejected on create and update.
+   - Outcome: the API returns 400 with a clear message.
 2. **Category dropdown.** Code0 replaced the text filter. Its version had duplicate and disappearing options, fixed with Claude's help by loading categories separately.
+   - Verified: added assets in two categories, checked for duplicates and switched between filters.
+   - Outcome: each category appears once and filtering works.
 3. **Test planning (incomplete).** Code0 explored the routes and authentication code to plan API tests with a separate database, then reached its daily model limit before writing them.
 
 ## Known limitations
