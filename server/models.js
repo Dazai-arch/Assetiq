@@ -19,7 +19,7 @@ export const Asset = mongoose.model('Asset', new mongoose.Schema({
   purchaseDate: {
     type: Date,
     validate: {
-      validator: (v) => v === undefined || v <= new Date(),
+      validator: (v) => v == null || v <= new Date(),
       message: 'Purchase date cannot be in the future',
     },
   },

@@ -29,6 +29,10 @@ router.use((req, res, next) => {
   }
 });
 
+// Viewers can read; only admins can change data
+router.use((req, res, next) =>
+  next(req.method === 'GET' || req.user.role === 'admin' ? undefined : fail(403, 'Only admins can make changes')));
+
 router.get('/assets', wrap(async (req, res) => {
   const { search, category, status } = req.query;
   const filter = {};
