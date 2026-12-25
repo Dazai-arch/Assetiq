@@ -33,6 +33,21 @@ npm run dev
 ```
 Open http://localhost:5173
 
+## User roles
+| Role | Can do |
+|---|---|
+| Viewer (default for new sign-ups) | View the dashboard, assets and history |
+| Admin | Also add, edit, delete, assign and return assets |
+
+The first admin is created by `npm run seed`, using `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `.env`.
+
+To make another user an admin:
+1. The user signs up.
+2. In MongoDB Atlas, open the `users` collection and change their `role` from `viewer` to `admin`.
+3. The user logs out and logs in again.
+
+There is no user management page yet.
+
 ## Tests
 ```
 cd server
