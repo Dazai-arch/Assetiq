@@ -18,14 +18,31 @@ React client -> REST API (`/api`) -> Express -> MongoDB
 ## Setup
 Needs Node.js 18+ and a MongoDB Atlas connection string.
 
+**1. Create a file named `.env` inside the `server` folder** with these variables:
+
+```
+PORT=5000
+MONGO_URI=your_atlas_connection_string
+JWT_SECRET=use_a_long_random_string
+ADMIN_EMAIL=admin@assetiq.com
+ADMIN_PASSWORD=choose_a_password
+```
+
+Replace the placeholders with your own values. Keep `PORT` as `5000`, because the client expects it, and add a database name such as `assetiq` to the connection string.
+
+To generate a secret: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
+
+Never commit `.env`.
+
+**2. Start the backend**
 ```
 cd server
 npm install
-cp .env.example .env   # fill in your values
 npm run seed           # creates the admin
 npm run dev
 ```
-In a second terminal:
+
+**3. Start the frontend** in a second terminal:
 ```
 cd client
 npm install
