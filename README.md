@@ -64,9 +64,12 @@ The base code, authentication, UI and API tests were generated with Claude. I us
 2. **Category dropdown.** Code0 replaced the text filter. Its version had duplicate and disappearing options, fixed with Claude's help by loading categories separately.
    - Verified: added assets in two categories, checked for duplicates and switched between filters.
    - Outcome: each category appears once and filtering works.
-3. **Test planning (incomplete).** Code0 explored the routes and authentication code to plan API tests with a separate database, then reached its daily model limit before writing them.
+3. **Password reset review.** Code0 explained the forgot/reset flow and listed possible weaknesses.
+   - Verified: checked its claims against `auth.js` (with Claude's help) and tried reusing a reset link.
+   - Outcome: rate limiting and email delivery are valid gaps. The inverted expiry claim and several others were wrong. Old login tokens also stay valid after a reset.
 
 ## Known limitations
 - Password reset links are printed in the server terminal, not emailed.
 - No limit on repeated login attempts.
 - View-only users may still see some controls, but the server rejects their changes.
+- Existing login tokens stay valid for up to 8 hours after a password reset.
